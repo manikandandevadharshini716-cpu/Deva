@@ -1,0 +1,73 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-card {
+    background: #ffffff;
+    width: 340px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 25px;
+}
+
+.top-bg {
+    height: 120px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    object-fit: cover;
+    margin-top: -70px;
+}
+
+h2 {
+    margin-top: 10px;
+    color: #333;
+}
+
+.role {
+    color: #ff6a00;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.info p {
+    color: #555;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.edit-btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    border: none;
+    color: white;
+    font-size: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(238,9,121,0.4);
+}

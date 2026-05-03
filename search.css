@@ -1,0 +1,46 @@
+body{
+    font-family: 'Georgia', cursive;
+
+    /* Background image */
+    background-image: url("for index.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    margin: 0;
+    height: 100vh;
+}
+
+.box{
+    width: 360px;
+    margin: 120px auto;
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+h2{
+    color: #b30059;
+}
+
+input{
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button{
+    padding: 10px 20px;
+    background: #b30059;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #8f0046;
+}

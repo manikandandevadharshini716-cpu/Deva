@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    font-family:'Trebuchet MS';
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow:hidden;
+}
+
+/* Floating circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.3;
+    animation: float 10s infinite ease-in-out;
+}
+
+.circle1{
+    width:120px;
+    height:120px;
+    background:#fff;
+    top:10%;
+    left:20%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    background:#fff;
+    bottom:10%;
+    right:15%;
+    animation-duration:12s;
+}
+
+.circle3{
+    width:90px;
+    height:90px;
+    background:#fff;
+    top:50%;
+    left:70%;
+    animation-duration:8s;
+}
+
+/* Animation */
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-30px); }
+    100%{ transform:translateY(0px); }
+}
+
+/* Login box */
+.box{
+    width:350px;
+    margin:120px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    position:relative;
+    z-index:1;
+}
+
+h2{text-align:center;}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+p{
+    text-align:center;
+    color:red;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating elements -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<!-- Login Box -->
+<div class="box">
+
+<h2>Login 🔐</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<p>
+<a href="front.html">Skip Login →</a>
+</p>
+
+</div>
+
+<script>
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234"){
+        localStorage.setItem("loggedIn", true);
+        localStorage.setItem("username", user);
+        window.location.href = "front.html";
+    } 
+    else{
+        document.getElementById("msg").innerHTML = "❌ Invalid Login!";
+    }
+}
+</script>
+
+</body>
+</html>

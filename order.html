@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order</title>
+
+<style>
+body{
+    font-family:'Trebuchet MS';
+    background: linear-gradient(to right,#ffecd2,#fcb69f);
+}
+.box{
+    width:350px;
+    margin:80px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+img{
+    width:100%;
+    height:150px;
+    border-radius:10px;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#994d00;
+    color:white;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+}
+</style>
+
+</head>
+
+<body onload="getData()">
+
+<div class="box">
+
+<h2>Your Order 🧁</h2>
+
+<img id="img">
+
+<h3 id="name"></h3>
+
+<input type="hidden" id="price">
+
+<label>Quantity</label>
+<input type="number" id="qty" value="1" oninput="bill()">
+
+<p id="total"></p>
+
+<button onclick="goToPayment()">Proceed to Payment</button>
+
+</div>
+
+<script>
+function getData(){
+    let params = new URLSearchParams(window.location.search);
+
+    let item = params.get("item");
+    let price = params.get("price");
+    let img = params.get("img");
+
+    document.getElementById("name").innerHTML = item;
+    document.getElementById("price").value = price;
+    document.getElementById("img").src = img;
+
+    bill();
+}
+
+function bill(){
+    let p = document.getElementById("price").value;
+    let q = document.getElementById("qty").value;
+
+    document.getElementById("total").innerHTML = "Total = ₹ " + (p*q);
+}
+
+function goToPayment(){
+    let total = document.getElementById("total").innerText.replace("Total = ₹ ","");
+    window.location.href = "Payment.html?amount=" + total;
+}
+</script>
+
+</body>
+</html>
